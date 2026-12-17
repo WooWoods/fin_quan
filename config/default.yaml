@@ -1,0 +1,66 @@
+universe:
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMZN
+  - GOOGL
+  - META
+  - AVGO
+  - TSLA
+  - JPM
+  - BAC
+  - V
+  - MA
+  - UNH
+  - LLY
+  - JNJ
+  - ABBV
+  - PG
+  - KO
+  - COST
+  - WMT
+  - HD
+  - MCD
+  - XOM
+  - CVX
+  - CAT
+  - GE
+  - HON
+  - NFLX
+  - CRM
+  - ORCL
+
+data:
+  source: alphapilot
+  start_date: "2024-01-01"
+  end_date: null
+  cache_path: data/processed/us_daily.parquet
+  alphapilot_bars_dir: data/alphapilot/bars
+  alphapilot_splits_path: data/alphapilot/splits_us.parquet
+  alphapilot_fundamentals_path: data/alphapilot/fundamentals
+  alphapilot_events_path: data/alphapilot/events
+
+factors:
+  weights:
+    mom_180_20: 0.20
+    rev_5: 0.15
+  fundamental_weights:
+    roe_quality: 0.35
+    eps_surp: 0.30
+
+strategy:
+  top_n: 5
+  rebalance_freq: weekly
+  long_only: true
+  cash_buffer: 0.02
+  max_single_weight: 0.25
+
+backtest:
+  start_date: "2025-01-01"
+  friction_rate: 0.0003
+  output_dir: outputs/backtests
+
+signals:
+  holdings_path: config/holdings.yaml
+  min_trade_weight_diff: 0.01
+  output_dir: outputs/signals

@@ -1,0 +1,6 @@
+# Example current holdings (weights as fraction of total portfolio equity).
+# Copy to config/holdings.yaml to compute daily rebalance diffs.
+AAPL-USD-STOCK: 0.10
+MSFT-USD-STOCK: 0.10
+NVDA-USD-STOCK: 0.10
+JPM-USD-STOCK: 0.10
